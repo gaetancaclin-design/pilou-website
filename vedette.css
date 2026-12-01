@@ -1,0 +1,32 @@
+/* vedette.css (01/12/2026) : la tuile vedette « Boîte à pilules » de la section Fonctionnalités.
+   Liée dans <body>, juste avant la section (après tout le style en ligne d'index.html, dont elle
+   reprend les variables) ; sélecteurs .feat.feat-vedette, plus précis que .feat.
+   Le cadre de téléphone (.gallery-phone, .gallery-notch, .gallery-screen) vient de la galerie. */
+.feat.feat-vedette{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:44px;align-items:center;
+  padding:44px 52px;
+  background:linear-gradient(135deg,#f1f7f3 0%,#ffffff 60%);
+  border-color:rgba(71,110,84,.24);
+}
+.feat.feat-vedette:hover{transform:none}
+.vedette-nouveau{display:inline-block;margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.3;color:#fff;background:var(--brand-darker);padding:4px 12px;border-radius:999px}
+.feat-vedette h3.vedette-titre{font-size:clamp(23px,2.6vw,29px);line-height:1.22;letter-spacing:-.6px;margin:0 0 16px;color:var(--ink)}
+.vedette-surtitre{display:block;margin-bottom:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-darker);line-height:1.4}
+.vedette-desc{font-size:16.5px;line-height:1.65;color:#374151;margin:0 0 20px;max-width:62ch}
+.vedette-points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vedette-points li{position:relative;padding-left:2.05em;font-size:15.5px;line-height:1.55;color:var(--ink)}
+.vedette-points li::before{content:"";position:absolute;left:0;top:.12em;width:1.42em;height:1.42em;border-radius:50%;background:var(--brand-light)}
+.vedette-points li::after{content:"";position:absolute;left:.52em;top:.38em;width:.32em;height:.64em;border:solid var(--brand-darker);border-width:0 .13em .13em 0;transform:rotate(45deg)}
+.vedette-visuel{display:flex;justify-content:center}
+.vedette-visuel .gallery-phone{max-width:240px;border-radius:38px}
+.vedette-visuel .gallery-notch{height:24px}
+.vedette-visuel .gallery-screen{border-bottom-left-radius:37px;border-bottom-right-radius:37px}
+@media(max-width:1024px){
+  .feat.feat-vedette{grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:30px;padding:36px}
+}
+@media(max-width:768px){
+  .feat.feat-vedette{grid-template-columns:1fr;padding:30px 22px;gap:30px}
+  .vedette-visuel .gallery-phone{max-width:250px}
+}

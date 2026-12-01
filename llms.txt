@@ -8,6 +8,7 @@
 - [Éviter la rupture : gérer son stock de médicaments](https://pilou-app.fr/guides/gerer-son-stock-de-medicaments/) : surveiller ses boîtes, fixer un seuil de rachat, anticiper le renouvellement de l'ordonnance.
 - [Partir en voyage avec ses médicaments](https://pilou-app.fr/guides/partir-en-voyage-avec-ses-medicaments/) : quantité à emporter, transport en cabine, réglementation (ARS dans l'espace Schengen, ANSM au-delà), décalage horaire.
 - [Pilulier numérique ou physique : comment choisir](https://pilou-app.fr/guides/pilulier-numerique-ou-physique/) : forces et limites de chaque solution, et pourquoi les associer.
+- [Comment remplir son pilulier](https://pilou-app.fr/guides/remplir-son-pilulier/) : six gestes pour remplir un pilulier semainier d'après la dernière ordonnance, les médicaments qui n'y vont pas, et quand demander au pharmacien.
 
 ## Pages principales
 - [Accueil](https://pilou-app.fr/) : présentation de l'application, fonctionnalités et tarifs.

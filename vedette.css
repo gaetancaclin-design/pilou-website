@@ -19,6 +19,9 @@
 .vedette-points li{position:relative;padding-left:2.05em;font-size:15.5px;line-height:1.55;color:var(--ink)}
 .vedette-points li::before{content:"";position:absolute;left:0;top:.12em;width:1.42em;height:1.42em;border-radius:50%;background:var(--brand-light)}
 .vedette-points li::after{content:"";position:absolute;left:.52em;top:.38em;width:.32em;height:.64em;border:solid var(--brand-darker);border-width:0 .13em .13em 0;transform:rotate(45deg)}
+/* Lien vers le guide « Comment remplir son pilulier » (01/12/2026) ; contraste 7,1:1 au pire (AAA). */
+.vedette-guide{margin:20px 0 0;font-size:15.5px;line-height:1.55}
+.vedette-guide a{color:var(--brand-darker);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .vedette-visuel{display:flex;justify-content:center}
 .vedette-visuel .gallery-phone{max-width:240px;border-radius:38px}
 .vedette-visuel .gallery-notch{height:24px}

@@ -5,7 +5,8 @@
  * grossit », rétablie par le lot V0 de la console v2). Le corps de la fonction
  * est RECOPIÉ À L'IDENTIQUE depuis index.html (commit bbcc153, lignes 1694 à
  * 1991) : seuls changent l'emballage et la façon de recevoir les outils de la
- * page, passés en paramètre (`o`) comme pour `c3-revenus.js`.
+ * page, passés en paramètre (`o`) comme pour `c3-revenus.js`. Écart volontaire :
+ * la série « Ad Impressions » (`serieSansObjet`, lot du 01/12/2026).
  * ES5 strict, aucune dépendance, aucune requête réseau. N'expose qu'un objet :
  * `window.PilouAlertes`.
  *
@@ -15,11 +16,29 @@
 (function(){
   'use strict';
 
+  // ⚠️ AJOUTE LE 01/12/2026 (lot CONSOLE-AD-IMPRESSIONS) — UNE SERIE SANS OBJET.
+  // « Ad Impressions » (graphique `revenue`, mesure 2) compte les publicites :
+  // Pilou n'en a aucune (0 jour non nul sur 118, mesure du 01/12). RevenueCat ne
+  // la renvoie plus depuis le 12/11/2026, alors que « Revenue » et « Transactions »,
+  // lues par la meme requete, sont a jour. Sans cette exception, son retard faisait
+  // passer « Continuite de l'archive » a l'orange, puis au rouge vers le 10/12.
+  // QUATRE criteres ENSEMBLE : une serie renumerotee, renommee, ou qui se met a
+  // compter quelque chose n'est JAMAIS masquee en silence (elle compte de nouveau).
+  // ⚠️ Ce module n'est donc plus une recopie a l'identique d'index.html (en-tete).
+  function serieSansObjet(m){
+    return !!m && m.graphique === 'revenue' && Number(m.mesure_index) === 2
+      && m.libelle === 'Ad Impressions'
+      // Un vrai zero seulement : "", null, false ou [] valent 0 pour Number() et
+      // masqueraient la serie (meme piege que `compteLu`, plus bas).
+      && (m.jours_non_nuls === 0 || m.jours_non_nuls === '0');
+  }
+
   // ⚠️ `sv` A ETE RETIRE DE LA SIGNATURE : son seul usage est parti avec le
   // voyant « Sauvegarde », que la bande « À faire » remplace.
   function rendreAlertes(a, au, o){
     // Outils de la page, sous leur nom d'origine : le corps ci-dessous est
-    // celui de index.html, mot pour mot.
+    // celui de index.html, mot pour mot (sauf
+    // l'exception `serieSansObjet`, 01/12/2026).
     var $ = o.$, indicateur = o.indicateur, heuresDepuis = o.heuresDepuis,
         dureeTexte = o.dureeTexte, quandTexte = o.quandTexte,
         audienceLibellesConformes = o.audienceLibellesConformes, voyantScan = o.voyantScan;
@@ -272,10 +291,16 @@
     if(au && au.etat){
       // Le retard ne suffit pas : une serie peut cesser d'etre rendue par l'API
       // alors que le passage se termine en « ok ». Le trou, lui, se voit.
-      var trous = 0, retard = 0, incoh = 0, iM;
+      var trous = 0, retard = 0, incoh = 0, sansObjet = 0, iM;
       if(au.mesures){
         for(iM = 0; iM < au.mesures.length; iM++){
           var mM = au.mesures[iM];
+          // Ni son retard ni ses trous ; une forme incoherente, elle, compte toujours.
+          if(serieSansObjet(mM)){
+            sansObjet++;
+            if(mM.forme === 'INCOHERENT') incoh++;
+            continue;
+          }
           if(mM.jours_manquants != null && Number(mM.jours_manquants) > trous)
             trous = Number(mM.jours_manquants);
           if(mM.jours_de_retard != null && Number(mM.jours_de_retard) > retard)
@@ -298,7 +323,11 @@
                 + 'Au-del\u00e0 de 32 jours ils ne se rattrapent plus. '
               : 'Chaque s\u00e9rie quotidienne couvre tous ses jours. ')
             + (incoh > 0 ? incoh + ' mesure(s) ont chang\u00e9 de forme. ' : '')
-            + 'S\u00e9rie la plus en retard : ' + retard + ' jour(s).');
+            + 'S\u00e9rie la plus en retard : ' + retard + ' jour(s).'
+            + (sansObjet > 0
+              ? ' Ad Impressions n\u2019est pas compt\u00e9e : Pilou n\u2019a pas de publicit\u00e9, '
+                + 'et RevenueCat ne renvoie plus cette s\u00e9rie depuis le 12/11/2026.'
+              : ''));
     }
 
     // 🔴 SECOND DEFAUT DU BANC : le tableau jour par jour se refusait a

@@ -17,6 +17,7 @@
 - [Politique de confidentialité](https://pilou-app.fr/confidentialite/) : traitement des données de santé.
 - [Conditions d'utilisation](https://pilou-app.fr/cgu/)
 - [Mentions légales](https://pilou-app.fr/mentions-legales/)
+- [Qui écrit nos guides](https://pilou-app.fr/guides/qui-ecrit-nos-guides/) : qui écrit les guides, avec quelles sources, et comment signaler une erreur.
 
 ## À savoir
 - Pilou est un outil d'organisation et de rappel, pas un dispositif médical. Il ne remplace pas l'avis d'un médecin ou d'un pharmacien.

@@ -4,6 +4,7 @@
 
 ## Guides pratiques
 - [Ne plus oublier ses médicaments](https://pilou-app.fr/guides/ne-plus-oublier-ses-medicaments/) : associer la prise à une habitude, rendre les médicaments visibles, pilulier, rappels, et quoi faire en cas d'oubli.
+- [Combien de temps une ordonnance est-elle valable ?](https://pilou-app.fr/guides/duree-de-validite-ordonnance/) : 3 mois pour aller à la pharmacie la première fois, puis la durée du traitement, un an au plus ; les médicaments qui ont une durée plus courte (certains somnifères et médicaments contre l'anxiété, tramadol, codéine, stupéfiants) ; le dépannage par le pharmacien quand l'ordonnance a expiré, et ses exclusions.
 - [Comprendre son ordonnance](https://pilou-app.fr/guides/comprendre-son-ordonnance/) : le sens des mentions de l'ordonnance (posologie, QSP, AR, NR, « non substituable », DCI et générique) et combien de temps elle reste valable en pharmacie.
 - [Aider un proche à suivre son traitement](https://pilou-app.fr/guides/aider-un-proche-a-suivre-son-traitement/) : accompagner sans materner, préparation des doses en pharmacie (PDA), aide à distance, préserver la relation.
 - [Éviter la rupture : gérer son stock de médicaments](https://pilou-app.fr/guides/gerer-son-stock-de-medicaments/) : surveiller ses boîtes, fixer un seuil de rachat, anticiper le renouvellement de l'ordonnance.

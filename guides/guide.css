@@ -259,3 +259,25 @@ footer{background:#0a0f0c;color:white;padding:64px 40px 40px}
 .guide-sources-note{margin:16px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
 /* La FAQ alignée sur la colonne du texte (01/12/2026) : dans les 6 guides d'avant, elle occupe toute la largeur de l'écran (LISTE SITE-GUIDES-FAQ-LARGEUR). */
 .guide-faq{max-width:760px;margin:40px auto 0;padding:0 24px}
+/* Tableau des délais (guide « Durée de validité d’une ordonnance », 02/12/2026). Sur téléphone, chaque ligne
+   devient une carte : la case en titre, puis chaque valeur sous son nom (data-label). Les rôles ARIA posés dans la
+   page gardent le tableau lisible par les lecteurs d’écran quand l’affichage change. */
+.guide-table{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0 28px;font-size:16px;line-height:1.55;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.guide-table th,.guide-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);color:var(--ink-80)}
+.guide-table thead th{background:var(--surface);font-size:14px;font-weight:700;color:var(--brand-darker)}
+.guide-table tbody th{font-weight:700;color:var(--ink)}
+.guide-table tbody tr:last-child>*{border-bottom:0}
+@media(max-width:640px){
+  .guide-table,.guide-table tbody,.guide-table tr,.guide-table th,.guide-table td{display:block}
+  .guide-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .guide-table{border:0;border-radius:0;overflow:visible}
+  .guide-table tbody tr{border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .guide-table tbody tr:last-child>th{border-bottom:1px solid var(--border)}
+  .guide-table tbody th{background:var(--surface)}
+  .guide-table td{border-bottom:0;padding:10px 16px}
+  .guide-table td::before{content:attr(data-label);display:block;font-size:14px;font-weight:700;color:var(--brand-darker);margin-bottom:2px}
+}
+/* Un nom qui ne se coupe pas (Service-Public.fr). */
+.guide-body .insecable{white-space:nowrap}
+/* Un exposant (« 1re », « 1er ») ne décale pas sa ligne. */
+.guide-body sup{line-height:0}

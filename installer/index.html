@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Installer Pilou</title>
+<meta name="description" content="Installer Pilou sur iPhone ou sur Android.">
+<!-- Page d'arrivee de la publicite Facebook / Instagram de fin d'annee (decembre 2026).
+     Meta refuse un lien direct vers l'App Store ou Google Play dans une campagne
+     « Trafic » (#1487810) : la pub mene ici, la personne touche un seul bouton.
+     PAS d'indexation. AUCUN cookie, AUCUN traceur, AUCUNE requete vers un tiers.
+     Liens des magasins avec la mesure de la campagne (App Store : ct=meta-fin-annee ;
+     Google Play : utm_campaign=fin-annee). Pour une autre campagne, changer ces deux
+     valeurs. Meme modele que /o/<code>/ : une seule action, celle du telephone detecte ;
+     sans JavaScript, les deux. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#718f7a">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/nunito-latin-800.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}
+:root{--brand:#718f7a;--brand-light:#e5f3e9;--brand-dark:#476e54;--brand-darker:#305a40;--ink:#0f1117;--muted:#4b5563;--surface:#f6f8f6;--white:#fff;--border:#e2e8e3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 18px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:520px;margin:0 auto;padding:20px 20px 36px;min-height:100vh;display:flex;flex-direction:column}
+header{margin-bottom:18px}
+.marque{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.site{display:block;margin:0 auto 18px;text-align:center;font-size:17px;font-weight:600;color:var(--brand-darker)}
+header img{width:44px;height:44px;border-radius:12px}
+header span{font:800 24px/1 Nunito,Inter,sans-serif;color:var(--brand-darker)}
+h1{font:800 32px/1.12 Nunito,Inter,sans-serif;margin:0 0 16px;letter-spacing:-.01em}
+.sous-titre{margin:0 0 28px;color:var(--muted);font-size:19px}
+.action{background:var(--white);border:1px solid var(--border);border-radius:24px;padding:18px 18px;margin:0 0 16px;box-shadow:0 1px 3px rgba(16,24,20,.05)}
+.action h2{font:700 15px/1.3 Inter,sans-serif;margin:0 0 12px;color:var(--brand-dark);text-transform:uppercase;letter-spacing:.06em}
+.bouton{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:14px 18px;border-radius:18px;background:var(--brand-darker);color:#fff;font-weight:700;font-size:21px;text-decoration:none;box-shadow:0 6px 16px rgba(48,90,64,.22)}
+.bouton:focus-visible,summary:focus-visible,.bascule:focus-visible{outline:3px solid var(--brand-darker);outline-offset:3px}
+.rassure{margin:14px 0 0;text-align:center;color:var(--muted);font-size:16px}
+.rassure strong{color:var(--ink)}
+.ecoute{margin:0 0 18px;padding:14px 16px;border:1px solid var(--border);border-radius:18px;background:var(--white);text-align:center;font-size:16px;line-height:1.5;color:var(--muted)}
+.ecoute strong{display:block;margin-bottom:4px;font:800 18px/1.25 Nunito,Inter,sans-serif;color:var(--brand-darker)}
+.ecoute a{color:var(--brand-darker);font-weight:600}
+.garantie{display:flex;gap:12px;align-items:flex-start;background:var(--brand-light);border:1px solid #cfe6d6;border-radius:18px;padding:14px 16px;margin:0 0 16px}
+.garantie svg{flex:0 0 auto;width:26px;height:26px;margin-top:1px}
+.garantie p{margin:0}
+.garantie .fort{font:800 19px/1.25 Nunito,Inter,sans-serif;color:var(--brand-darker);margin-bottom:4px}
+.garantie .doux{font-size:16px;line-height:1.45;color:#2f4a38}
+.etapes{list-style:none;margin:18px 0 0;padding:0;counter-reset:e}
+.etapes li{position:relative;padding:0 0 10px 46px;font-size:17px;line-height:1.45}
+.etapes li::before{counter-increment:e;content:counter(e);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand-darker);color:#fff;font:700 16px/32px Inter,sans-serif;text-align:center}
+.etapes li strong{color:var(--ink)}
+.puis{margin:18px 0 6px;font-size:17px}
+.code{margin:6px 0 0;text-align:center;font:800 42px/1.1 Nunito,Inter,sans-serif;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.code span+span{margin-left:.35em}
+.copier{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:14px 0 0;border-radius:16px;border:2px solid var(--brand);background:var(--white);color:var(--brand-darker);font:700 18px/1 Inter,sans-serif;cursor:pointer}
+.copier.fait{background:var(--brand-light)}
+.copier:focus-visible{outline:3px solid var(--brand-darker);outline-offset:3px}
+.memo{margin:10px 0 0;text-align:center;font-size:15px;color:var(--muted)}
+.conditions{margin:6px 0 18px;font-size:17px;color:var(--muted);text-align:center}
+.pour{margin:12px 0 0;font-size:16px;color:var(--muted);text-align:center}
+.attention{margin:16px 0 0;padding:14px 16px;border-radius:16px;background:#fff7e6;border:1px solid #f1d9a6;font-size:16px;line-height:1.45;color:#5b4210}
+.attention p{margin:0}
+.attention strong{color:#4a3508}
+.bascule{display:block;margin:0 auto 18px;font-size:16px;color:var(--brand-darker);text-align:center}
+details{margin-top:auto;border-top:1px solid var(--border);padding-top:14px;font-size:16px}
+summary{cursor:pointer;font-weight:600;color:var(--brand-darker);padding:6px 0}
+details p{margin:10px 0}
+footer{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+footer a,details a{color:var(--brand-darker)}
+.points{list-style:none;margin:0 0 26px;padding:0}
+.points li{position:relative;padding:0 0 10px 34px;font-size:18px;line-height:1.4;color:var(--ink)}
+.points li::before{content:"";position:absolute;left:4px;top:5px;width:9px;height:15px;border:solid var(--brand-darker);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.badge-lien{display:table;margin:12px auto 0}
+.badge{display:block;height:44px;width:auto}
+.cache{display:none!important}
+.lecteur{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:360px){h1{font-size:29px}.code{font-size:36px}}
+</style>
+</head>
+<body>
+<main class="page">
+<header><a class="marque" href="/"><img src="/logo-mark.png" alt="" width="44" height="44"><span>Pilou</span></a></header>
+
+<h1>Pilou, le pilulier dans votre téléphone</h1>
+<ul class="points" role="list">
+<li>Pilou indique quoi mettre dans chaque case.</li>
+<li>Première boîte à pilules gratuite, ensuite avec Pilou+.</li>
+<li>Puis un rappel à chaque prise.</li>
+</ul>
+
+<section class="action" id="iphone" aria-labelledby="t-iphone">
+<h2 id="t-iphone">Sur iPhone</h2>
+<a class="bouton" href="https://apps.apple.com/app/apple-store/id6806332290?pt=129370940&amp;ct=meta-fin-annee&amp;mt=8">Installer Pilou</a>
+<a href="https://apps.apple.com/app/apple-store/id6806332290?pt=129370940&amp;ct=meta-fin-annee&amp;mt=8" class="badge-lien" tabindex="-1" aria-hidden="true"><img class="badge" src="/badge-app-store-fr.svg" alt="" width="132" height="44"></a>
+<p class="rassure">Téléchargement gratuit · achats&nbsp;intégrés</p>
+</section>
+
+<section class="action" id="android" aria-labelledby="t-android">
+<h2 id="t-android">Sur Android</h2>
+<a class="bouton" href="https://play.google.com/store/apps/details?id=com.pilou.app&amp;referrer=utm_source%3Dmeta%26utm_medium%3Dpaid%26utm_campaign%3Dfin-annee">Installer Pilou</a>
+<a href="https://play.google.com/store/apps/details?id=com.pilou.app&amp;referrer=utm_source%3Dmeta%26utm_medium%3Dpaid%26utm_campaign%3Dfin-annee" class="badge-lien" tabindex="-1" aria-hidden="true"><img class="badge" src="/badge-google-play-fr.svg" alt="" width="149" height="44"></a>
+<p class="rassure">Téléchargement gratuit · achats&nbsp;intégrés</p>
+</section>
+
+<a class="bascule cache" id="bascule" href="#"></a>
+<p class="conditions">Formule Gratuite&#8239;: 5&#8239;médicaments à la fois, traitements jusqu’à 92&#8239;jours, 2&#8239;lectures d’ordonnance par mois. Pilou+&#8239;: 2,99&#8239;€/mois sans engagement, ou 26,99&#8239;€/an.</p>
+<p class="conditions">Pilou ne remplace pas l’avis de votre médecin ou de votre pharmacien.</p>
+<a class="site" href="/">Découvrir Pilou sur pilou-app.fr</a>
+
+<footer>
+<p>Pilou est édité par AGC Logiciels · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/cgu/">CGU</a></p>
+</footer>
+</main>
+<script>
+(function(){
+  // Sans script : les deux actions restent visibles. Avec script : seule
+  // celle du telephone detecte, et un lien discret pour voir l'autre.
+  var ua = navigator.userAgent || '';
+  // iPad recent : il se declare « Macintosh » avec un ecran tactile.
+  var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  if (!apple && !android) return;           // appareil non reconnu : on montre tout
+  var ici = apple ? 'iphone' : 'android', autre = apple ? 'android' : 'iphone';
+  var bloc = {iphone: document.getElementById('iphone'), android: document.getElementById('android')};
+  var bascule = document.getElementById('bascule');
+  function montrer(nom){
+    var cache = nom === 'iphone' ? 'android' : 'iphone';
+    bloc[nom].classList.remove('cache');
+    bloc[cache].classList.add('cache');
+    // Le titre « Sur iPhone » n'a de sens que si l'on voit les deux.
+    bloc[nom].querySelector('h2').classList.add('lecteur');
+    bascule.textContent = nom === ici
+      ? (autre === 'android' ? 'Pas sur iPhone ? Voir pour Android' : 'Pas sur Android ? Voir pour iPhone')
+      : (ici === 'iphone' ? 'Revenir à l’iPhone' : 'Revenir à Android');
+    bascule.setAttribute('data-vers', nom === ici ? autre : ici);
+  }
+  bascule.classList.remove('cache');
+  bascule.addEventListener('click', function(ev){ ev.preventDefault(); montrer(bascule.getAttribute('data-vers')); });
+  montrer(ici);
+})();
+</script>
+</body>
+</html>

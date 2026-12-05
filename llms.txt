@@ -22,5 +22,5 @@
 
 ## À savoir
 - Pilou est un outil d'organisation et de rappel, pas un dispositif médical. Il ne remplace pas l'avis d'un médecin ou d'un pharmacien.
-- Boîte à pilules (depuis la version 1.4.39) : Pilou montre quoi mettre dans chaque case d'un pilulier à cases, jour par jour, d'après les médicaments suivis dans Pilou, sans changer aucune dose ; la boîte entière est gratuite ; le pas à pas, un médicament à la fois, guide la première boîte, puis fait partie de Pilou+.
+- Boîte à pilules (depuis la version 1.4.39) : Pilou montre quoi mettre dans chaque case d'un pilulier à cases, d'après les médicaments suivis dans Pilou, sans changer aucune dose ; depuis la version 1.4.40, une boîte de la semaine va du lundi au dimanche, et cette aide est gratuite pour la première boîte, puis fait partie de Pilou+ ; sans Pilou+, Pilou montre toujours les médicaments qu'il reconnaît comme à garder hors de la boîte.
 - Formules : la formule Gratuite rappelle 5 médicaments en même temps (les « si besoin » ne comptent pas) ; avec l'abonnement Pilou+, tous les médicaments à heure fixe sont rappelés.

@@ -281,3 +281,8 @@ footer{background:#0a0f0c;color:white;padding:64px 40px 40px}
 .guide-body .insecable{white-space:nowrap}
 /* Un exposant (« 1re », « 1er ») ne décale pas sa ligne. */
 .guide-body sup{line-height:0}
+/* Liens de la note des sources et de l’encadré Pilou ; second groupe de sources (02/01/2027). */
+.guide-sources-note a{color:var(--ink);font-weight:600}
+.guide-cta-sub a{text-decoration:underline;text-underline-offset:3px}
+.guide-sources-list+.guide-sources-intro{margin-top:24px}
+.guide-callout+p{margin-top:18px}
